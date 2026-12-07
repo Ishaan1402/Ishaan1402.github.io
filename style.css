@@ -466,6 +466,14 @@ a:hover {
     font-weight: 500;
 }
 
+.org-link {
+    color: inherit;
+}
+
+.org-link:hover {
+    color: var(--accent);
+}
+
 .exp-role {
     font-size: 14px;
     color: var(--muted);
