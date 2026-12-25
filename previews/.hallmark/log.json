@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "Split Studio",
+  "theme": "Midnight",
+  "axes": "dark/grotesk-sans/cool",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "index columns",
+  "imagery": "the product and procedural art",
+  "photos": [],
+  "entry": "preview",
+  "fingerprint": "portfolio-three",
+  "sections": [
+   "Experience",
+   "Projects",
+   "Education"
+  ],
+  "signature": "Quasar over the introduction, Glacier work index and Atlas globe alternatives",
+  "waived": [
+   "77",
+   "83"
+  ],
+  "prompt": "Frosted portfolio candidates",
+  "date": "2026-12-24",
+  "mode": "build"
+ }
+]

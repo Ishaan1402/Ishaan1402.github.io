@@ -1,0 +1,210 @@
+/* Hallmark · shape: Split Studio · genre: atmospheric · theme: Midnight · job: hire · draw: 131249
+ * hero: Poster · nav: none · footer: index columns · imagery: procedural glass and project captures · signature: light behind a misted window at dusk
+ * axes: dark/grotesk-sans/cool · posture: committed · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: specificity, left the job and university visible in the opening */
+/* Hallmark · dismissed 46a · The 98.91% FP32 baseline and four other measurements are from the portfolio’s existing script.js results. */
+/* Hallmark · waive 82 · BuoyNet interactive sparsity diagram · The BuoyNet grid illustrates how pruning removes weights as visitors adjust the model size and accuracy. */
+:root {
+  --night:url(art/mist.webp);
+  --day:url(art/leaves-day.webp);
+  --art:var(--night);
+  --falloff:rgb(5 12 24);
+  --clear:rgb(5 12 24 / 0);
+  --color-paper:#050c18;
+  --color-ink:#f1f6ff;
+  --color-ink-2:#c4d3e5;
+  --rim:rgb(217 238 255 / .13);
+  --haze:rgb(189 217 241 / .06);
+  --edge:rgb(218 245 255 / .19);
+  --reflection:rgb(255 225 173 / .17);
+  --moon:rgb(177 215 255 / .14);
+  --smoke:rgb(9 22 39 / .46);
+}
+[data-scene="ridge"] {--night:url(art/ridge.webp); --day:url(art/ridge-day.webp)}
+[data-scene="portal"] {--night:url(art/portal.webp); --day:url(art/portal-day.webp)}
+[data-scene="haze"] {--night:url(art/haze.webp); --day:url(art/haze-day.webp)}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --art:var(--day);
+  --color-paper:#edf4fb;
+  --color-ink:#0d233b;
+  --color-ink-2:#243f5b;
+  --color-muted:#445d75;
+  --color-rule:#c1d3e2;
+  --color-accent:#125685;
+  --color-focus:#064586;
+  --rim:rgb(253 254 255 / .77);
+  --edge:rgb(253 254 255 / .92);
+  --smoke:rgb(248 252 255 / .61);
+  --glass:rgb(250 253 255 / .49);
+  --glass-hover:rgb(253 254 255 / .85);
+  --shadow:rgb(81 112 146 / .21);
+}
+.moon,[data-theme="light"] .sun {display:none}
+[data-theme="light"] .moon {display:block}
+.sky .bar {
+  display:flex;
+  justify-content:flex-end;
+  gap:var(--space-sm);
+  padding-top:var(--space-xl);
+}
+.sky .bar .resume,#theme {
+  background:var(--smoke);
+  box-shadow:inset 0 1px var(--edge),inset 0 0 0 1px var(--rim),0 4px 18px -6px var(--shadow);
+}
+.sky .bar .resume:hover,#theme:hover {background:var(--color-paper)}
+.sky .ambient {
+  background-image:var(--art);
+  filter:contrast(1.16);
+  overflow:clip;
+  background-size:cover;
+  background-position:center;
+  mask-image:linear-gradient(to bottom,var(--falloff) 65%,var(--clear));
+}
+.sky .container {min-height:clamp(640px,86svh,920px)}
+.sky .intro h1 {font-weight:360;letter-spacing:-.055em}
+.sky .intro .lead {font-size:clamp(1.05rem,1.46vw,1.33rem)}
+.light {
+  position:absolute;
+  mix-blend-mode:plus-lighter;
+  inset:0;
+  background:radial-gradient(ellipse 12% 21% at 65% 53%,var(--reflection),var(--clear));
+}
+.light::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 18% 30% at 54% 39%,var(--moon),var(--clear));
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sky .light {animation:ember 10s ease-in-out infinite alternate}
+  .sky .light::after {animation:mist 13s ease-in-out infinite alternate}
+}
+@keyframes ember {
+  0% {transform:translate(-4%,6%);opacity:.4}
+  55% {opacity:1}
+  100% {transform:translate(3%,-4%);opacity:.55}
+}
+@keyframes mist {
+  from {transform:translate(8%,-7%)}
+  to {transform:translate(-6%,12%)}
+}
+@media(max-aspect-ratio:6/5) {
+  .sky .ambient {background-position:54% center}
+}
+@media(max-width:46rem) {
+  .sky .container {min-height:clamp(610px,89svh,790px)}
+  .sky .ambient {
+    background-size:auto 78%;
+    background-position:73% top;
+    mask-image:linear-gradient(to bottom,var(--falloff) 41%,var(--clear) 72%);
+  }
+  .sky .bar {padding-top:var(--space-lg)}
+  .sky .intro .lead {font-size:clamp(.92rem,4.3vw,1.125rem)}
+  .light {inset:-17% -15% 5% -46%}
+}
+@media(min-width:46.01rem) and (max-aspect-ratio:6/5) {
+  .sky .ambient::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,var(--clear),var(--smoke) 37%,var(--clear) 63%);
+  }
+  .sky .bar .resume,#theme {background-color:var(--color-paper)}
+}
+/* A single fine grain layer stays the same size across all crops. */
+.sky .ambient::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(art/grain.png) repeat;
+  opacity:.14;
+}
+
+/* Align the degree and work rows on desktop. */
+@media(min-width:46.01rem) {
+  main.container {display:flex;flex-direction:column}
+  #experience {order:-2}
+  #education {order:-1;margin-top:var(--space-3xl)}
+  .schools {display:block}
+  .schools>div {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:var(--space-2xs) var(--space-lg);
+    padding-block:var(--space-lg);
+    border-bottom:1px solid var(--color-rule);
+  }
+  .schools>div:first-child {padding-top:var(--space-xs)}
+  .schools p {margin:0;color:var(--color-muted)}
+  .schools .date {grid-column:2;grid-row:1/3}
+  .case {grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin:0;padding-block:var(--space-2xl)}
+  .case + .case {border-top:1px solid var(--color-rule)}
+  .case h3 {font-size:clamp(2rem,2.6vw,2.7rem)}
+  .case p {text-wrap:pretty}
+  #pathfinder p {max-width:52ch;margin-top:0}
+  #pathfinder {padding-bottom:0}
+  #projects h2 {margin-bottom:var(--space-xs)}
+}
+.shot {cursor:zoom-in;position:relative;display:block}
+.shot::after {
+  content:"";
+  position:absolute;right:var(--space-sm);bottom:var(--space-sm);
+  width:36px;height:36px;border-radius:50%;
+  background:var(--color-paper) url("art/zoom.svg") center/20px no-repeat;
+  border:1px solid var(--rim);
+  opacity:0;
+  transition:opacity var(--dur-short);
+}
+.shot:hover::after,.shot:focus-visible::after {opacity:1}
+[data-theme="light"] .shot::after {filter:invert(1)}
+.study {
+  --surface:color-mix(in srgb,var(--color-paper),var(--color-accent) 6%);
+  --chart:color-mix(in srgb,var(--color-accent),var(--color-ink) 15%);
+  margin:0;padding:clamp(var(--space-md),2.5vw,var(--space-xl));
+  border-radius:var(--space-sm);
+  border:1px solid var(--color-rule);
+  background:linear-gradient(135deg,var(--surface),var(--color-paper));
+  font-variant-numeric:tabular-nums;
+}
+.study figcaption,.study label,.viewer-bar {display:flex;align-items:center;justify-content:space-between;gap:var(--space-xs)}
+.study figcaption,.study label {font-size:var(--text-sm);color:var(--color-muted)}
+.study figcaption span:last-child {text-align:right}
+.study b {display:block;font-size:clamp(1.5rem,2.5vw,2.4rem);letter-spacing:-.04em;font-weight:460;color:var(--color-ink)}
+.visuals {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap-columns);align-items:center;margin-block:var(--space-lg)}
+.weights {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--space-3xs);aspect-ratio:1}
+.weights span {background:var(--chart);border-radius:15%}
+.weights .pruned {background:var(--color-rule)}
+.visuals svg {width:100%;fill:var(--color-muted);font-size:11px;overflow:visible}
+.guides {fill:none;stroke:var(--color-rule);stroke-dasharray:3 3}
+.trend {stroke:var(--chart);stroke-width:1.3;fill:none}
+.measurements {fill:var(--surface);stroke:var(--chart);stroke-width:1.5}
+.selected {fill:var(--chart);stroke:var(--surface)}
+#variant {color:var(--color-ink)}
+#compression {display:block;margin:0;width:100%;height:44px;cursor:pointer;accent-color:var(--color-accent)}
+@media(max-width:50rem) {
+  .visuals {grid-template-columns:minmax(0,1fr)}
+  .weights {display:none}
+  .study figcaption,.study label {font-size:var(--text-xs)}
+}
+html:has(#viewer[open]) {overflow-y:hidden}
+#viewer {
+  --veil:color-mix(in srgb,var(--color-paper) 86%,transparent);
+  width:96%;height:94dvh;max-width:none;max-height:none;
+  padding:0;background:none;color:var(--color-ink);border:0;
+}
+#viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-md)}
+#viewer::backdrop {background:var(--veil);backdrop-filter:blur(18px)}
+.viewer-bar {justify-content:center;padding:var(--space-2xs)}
+.viewer-bar strong {font-size:var(--text-md);font-weight:500;margin-right:var(--space-md)}
+.viewer-bar button {font-size:1.35rem;background:var(--color-paper);color:var(--color-ink)}
+.viewer-bar button:hover:not(:disabled) {background:var(--color-ink);color:var(--color-paper)}
+#fit {width:72px;font-size:var(--text-sm);font-variant-numeric:tabular-nums}
+.viewport {position:relative;overflow:auto;overscroll-behavior:contain;display:flex;min-height:0}
+.viewport img {margin:auto;max-width:none;flex:none;cursor:zoom-in;user-select:none}
+.viewport.zoomed img {cursor:grab}
+.viewport.zoomed img:active {cursor:grabbing}
+@media(max-width:26rem) {
+  .viewer-bar strong {position:absolute;clip-path:inset(50%);width:1px}
+}
+@media(max-width:46rem) {
+  #pathfinder {gap:0}
+}

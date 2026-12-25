@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Portfolio previews | Ishaan Patel</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <style>
+    :root {--bar:#1c1d20;--ground:#121315;--text:#f4f4f5;--secondary:#c0c1c5;--selected:#383a3f;--line:#404146}
+    body {height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--ground);color:var(--text)}
+    header,nav,a,button {display:flex;align-items:center;gap:var(--space-xs)}
+    header {justify-content:space-between;background:var(--bar);border-bottom:1px solid var(--line);padding:var(--space-xs) var(--space-lg)}
+    a,button {justify-content:center;min-height:44px;color:var(--secondary);text-decoration:none;border:0;background:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:520;padding-inline:var(--space-md)}
+    a:hover,button:hover,a[aria-current],button[aria-pressed=true] {background:var(--selected);color:var(--text)}
+    a:active,button:active {opacity:.8}
+    iframe {width:100%;height:100%;border:0;margin:auto;background:var(--ground)}
+    .narrow {max-width:390px;max-height:844px}
+    svg {width:18px;height:18px}
+    @media(max-width:42rem){
+      header {padding:var(--space-2xs) var(--space-xs)}
+      nav {gap:0}
+      a {padding-inline:var(--space-xs);font-size:.85rem}
+      button,span {display:none}
+      #open {min-width:44px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Design candidates">
+      <a href="orbit.html" aria-current="page">A &nbsp;Orbit</a>
+      <a href="glacier.html">B &nbsp;Glacier</a>
+      <a href="atlas.html">C &nbsp;Atlas</a>
+    </nav>
+    <nav aria-label="Display options">
+      <button hidden aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg>
+        Phone
+      </button>
+      <a id="open" href="orbit.html" target="_blank" rel="noopener" aria-label="Open preview in a new tab"><span>Open</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+      </a>
+    </nav>
+  </header>
+  <iframe title="Portfolio preview" src="orbit.html"></iframe>
+  <script>
+    const frame = document.querySelector('iframe')
+    const choices = [...document.querySelectorAll('nav:first-child a')]
+    const phone = document.querySelector('button')
+    phone.hidden = false
+    phone.onclick = () => phone.setAttribute('aria-pressed', frame.classList.toggle('narrow'))
+    function select(link) {
+      for (const item of choices) item.removeAttribute('aria-current')
+      link.setAttribute('aria-current', 'page')
+      document.querySelector('#open').href = link.href
+      frame.title = 'Portfolio preview ' + link.textContent
+      if (frame.src !== link.href) frame.src = link.href
+    }
+    for (const link of choices) link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      location.hash = link.getAttribute('href').split('.')[0]
+      select(link)
+    }
+    function sync() {
+      select(choices.find(link => link.getAttribute('href') === location.hash.slice(1) + '.html') || choices[0])
+    }
+    window.addEventListener('hashchange', sync)
+    sync()
+  </script>
+</body>
+</html>

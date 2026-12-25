@@ -1,0 +1,88 @@
+/* Hallmark · shape: Split Studio · genre: atmospheric · theme: Midnight · job: hire · draw: 131249
+ * hero: Poster · nav: edge-aligned · footer: index columns · imagery: procedural light and project captures · signature: a moving reflection over etched characters or glass flutes
+ * axes: dark/grotesk-sans/cool · posture: committed · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: variety, separated the letterforms from the ribbed treatment */
+:root {
+  --art: url(art/silk.webp);
+  --reflection: rgb(239 249 255 / .28);
+  --haze: rgb(211 234 255 / .095);
+  --glint: rgb(241 250 255 / .34);
+  --clear: rgb(208 233 255 / 0);
+  --edge: rgb(222 244 255 / .24);
+  --falloff: rgb(4 12 28);
+}
+:root.fluted {--art:url(art/fluted.webp)}
+.sky .bar {display:flex;gap:var(--space-sm)}
+.sky .bar nav {margin-right:auto}
+.sky nav, .sky .resume, .sky .social a:not(.contact), #motion {
+  background:linear-gradient(155deg,var(--rim),var(--clear) 55%),var(--haze);
+  box-shadow:inset 0 1px var(--edge),inset 0 0 0 1px var(--rim),0 4px 20px var(--shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  backdrop-filter:blur(22px) saturate(125%);
+}
+.sky .resume:hover, .sky .social a:not(.contact):hover, #motion:hover {background-color:var(--glass-hover)}
+.sky .ambient {
+  background-image:var(--art);
+  overflow:clip;
+  mask-image:linear-gradient(to bottom,var(--falloff) 74%,var(--clear));
+}
+.light {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 13% 23% at 68% 46%,var(--reflection),var(--clear));
+  mix-blend-mode:plus-lighter;
+}
+.light::after {
+  content:"";position:absolute;inset:-40% -25%;
+  background:linear-gradient(111deg,var(--clear) 56%,var(--haze) 61%,var(--clear) 65%);
+}
+#motion .play,.still #motion .pause {display:none}
+.still #motion .play {display:block}
+@media(prefers-reduced-motion:no-preference) {
+  .moving .light {animation:drift 8s ease-in-out infinite alternate}
+  .moving .light::after {animation:shine 8s ease-in-out infinite}
+  .moving.still .light,.moving.still .light::after {animation-play-state:paused}
+}
+@keyframes drift {
+  0% {transform:translate(-9%,22%);opacity:.24}
+  48% {opacity:.88}
+  100% {transform:translate(11%,-22%);opacity:.36}
+}
+@keyframes shine {
+  0%,20% {transform:translateX(-20%);opacity:0}
+  48% {opacity:1}
+  80%,100% {transform:translateX(20%);opacity:0}
+}
+@media(max-width:46rem){
+  .sky .container {min-height:clamp(644px,90svh,790px)}
+  .sky .bar {display:grid;grid-template-columns:1fr auto;gap:var(--space-xs)}
+  .sky .bar nav {margin:0;width:100%;grid-row:1;grid-column:1/-1}
+  .sky .bar #motion {position:absolute;right:var(--gutter);bottom:var(--space-2xl)}
+  .sky .bar .resume {position:absolute;bottom:var(--space-2xl);left:var(--gutter);justify-self:start}
+  .sky .intro {padding-bottom:var(--space-2xl)}
+  .sky .social {gap:var(--space-xs);margin-left:calc(8.5rem + var(--space-xs))}
+  .sky .bar .resume {width:8.5rem;background:var(--color-ink);color:var(--color-paper)}
+  .sky .bar .resume:hover {background:var(--color-accent)}
+  .sky .social .contact span {display:none}
+  .sky .social .contact {background:var(--glass);box-shadow:inset 0 0 0 1px var(--rim);color:var(--color-ink)}
+  .sky .social .contact:hover {background:var(--glass-hover)}
+  .sky .ambient {background-size:auto 77%;background-position:76% top;mask-image:linear-gradient(to bottom,var(--falloff) 43%,var(--clear) 64%)}
+  .light {inset:-12% 16% 12% -16%}
+}
+.sky .social .contact {width:auto;padding-inline:var(--space-lg)}
+@media(max-width:46rem) {
+  .sky .social .contact {width:46px;padding:0}
+}
+@media(max-width:25rem) {
+  .sky .bar .resume {width:6rem;font-size:var(--text-sm)}
+  .sky .bar .resume svg {display:none}
+  .sky .social {margin-left:calc(var(--space-3xl) + var(--space-xs))}
+}
+@media(max-width:22rem) {
+  .sky .bar .resume {width:5rem}
+  .sky .social {gap:var(--space-2xs);margin-left:calc(5rem + var(--space-2xs))}
+  .sky .social a[aria-label],#motion {width:44px}
+}
+@media(min-width:46.01rem) {
+  .sky .social a.contact {background:var(--color-ink);color:var(--color-paper)}
+  .sky .social a.contact:hover {background:var(--color-accent)}
+}
