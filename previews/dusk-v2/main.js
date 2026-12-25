@@ -47,16 +47,17 @@ function drawWeights(time) {
   const theme = getComputedStyle(field)
   const [speck, plus, minus] = ['--soft', '--accent', '--sea'].map(name => theme.getPropertyValue(name))
   const cell = field.width / across
+  const [faintest, smallest] = bits === 8 ? [.35, .2] : [.55, .3]
   pen.clearRect(0, 0, field.width, field.height)
   for (const { x, y, value, order } of weights) {
     let now = Math.max(-1, Math.min(1, value + Math.sin(time * .0015 + x * .4 + y * .2) * .08))
     if (bits === 8) now = Math.round(now * 4) / 4
-    const strength = Math.abs(now)
+    const strength = Math.sqrt(Math.abs(now)) // lifts the small weights, so the field reads as full
     const kept = order >= pruned
     pen.fillStyle = !kept ? speck : now < 0 ? minus : plus
-    pen.globalAlpha = kept ? (bits === 8 ? .25 : .15) + strength * (bits === 8 ? .75 : .85) : .12
+    pen.globalAlpha = kept ? faintest + (1 - faintest) * strength : .2
     pen.beginPath()
-    pen.arc((x + .5) * cell, (y + .5) * cell, cell * (kept ? .15 + .3 * strength : .12), 0, Math.PI * 2)
+    pen.arc((x + .5) * cell, (y + .5) * cell, cell * (kept ? smallest + (.48 - smallest) * strength : .12), 0, Math.PI * 2)
     pen.fill()
   }
 }
