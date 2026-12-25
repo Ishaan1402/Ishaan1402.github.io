@@ -12,6 +12,7 @@
 @property --soft { syntax: "<color>"; inherits: true; initial-value: #c3d1e3; }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #93a6bd; }
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #a9d5fb; }
+@property --sea { syntax: "<color>"; inherits: true; initial-value: #54c2ad; }
 
 :root {
   color-scheme: dark;
@@ -203,7 +204,7 @@ footer .links a { color: var(--ink); }
   .school + .school { margin-top: 24px; }
   dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .shot { border-radius: 12px; }
-  .upwind img { aspect-ratio: 500 / 816; object-fit: cover; object-position: right; }
+  .upwind img { aspect-ratio: 500 / 676; object-fit: cover; object-position: right; }
   .eir { height: 400px; }
   .eir img { width: auto; max-width: none; height: 560px; }
   #viewer[open] { place-items: center start; }
@@ -213,7 +214,7 @@ footer .links a { color: var(--ink); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  :root { transition: --paper .9s, --ink .9s, --soft .9s, --muted .9s, --accent .9s; }
+  :root { transition: --paper .9s, --ink .9s, --soft .9s, --muted .9s, --accent .9s, --sea .9s; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

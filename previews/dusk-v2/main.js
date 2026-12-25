@@ -28,9 +28,9 @@ const variants = [
 const compression = $('compression')
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// A field of made-up weights with a slow wave passing through it. At 32 bits
-// each dot swells and fades smoothly; at 8 bits it snaps between a few sizes;
-// pruned weights shrink to specks.
+// A field of made-up weights with waves drifting through it. At 32 bits colour
+// and size run as one continuous gradient; at 8 bits the same field snaps to a
+// few levels; pruned weights shrink to specks.
 const field = $('weights')
 const pen = field.getContext('2d')
 const across = 32
@@ -39,25 +39,27 @@ const hash = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.54
 const weights = Array.from({ length: across * down }, (_, i) => {
   const x = i % across
   const y = Math.floor(i / across)
-  const value = Math.sin(x * .25) * Math.cos(y * .35) * .6 + Math.sin(x * .1 + y * .15) * .3 + (hash(y, x) - .5) * .2
-  return { x, y, value, order: hash(x, y) }
+  return { x, y, order: hash(x, y) }
 })
 function drawWeights(time) {
   const { bits, pruned } = variants[compression.valueAsNumber]
   const theme = getComputedStyle(field)
-  const [speck, plus, minus] = ['--soft', '--accent', '--sea'].map(name => theme.getPropertyValue(name))
+  const [speck, plus, minus] = ['--soft', '--accent', '--sea'].map(name => theme.getPropertyValue(name).match(/[\d.]+/g).map(Number))
   const cell = field.width / across
-  const [faintest, smallest] = bits === 8 ? [.35, .2] : [.55, .3]
+  const t = time / 1000
+  const [faintest, smallest] = bits === 8 ? [.5, .3] : [.82, .43]
   pen.clearRect(0, 0, field.width, field.height)
-  for (const { x, y, value, order } of weights) {
-    let now = Math.max(-1, Math.min(1, value + Math.sin(time * .0015 + x * .4 + y * .2) * .08))
-    if (bits === 8) now = Math.round(now * 4) / 4
-    const strength = Math.sqrt(Math.abs(now)) // lifts the small weights, so the field reads as full
+  for (const { x, y, order } of weights) {
     const kept = order >= pruned
-    pen.fillStyle = !kept ? speck : now < 0 ? minus : plus
-    pen.globalAlpha = kept ? faintest + (1 - faintest) * strength : .2
+    let value = Math.sin(x * .25 - t * 1.3) * Math.cos(y * .35 + t * .5) * .75 + Math.sin(x * .1 + y * .15 + t * .85) * .45
+    value = Math.sin(value * 1.4) // fuller peaks, still smooth
+    if (bits === 8) value = Math.round(value * 2) / 2
+    const mix = (value + 1) / 2
+    const [r, g, b] = kept ? minus.map((from, i) => from + (plus[i] - from) * mix) : speck
+    const strength = value * value
+    pen.fillStyle = `rgb(${r} ${g} ${b} / ${kept ? faintest + (1 - faintest) * strength : .2})`
     pen.beginPath()
-    pen.arc((x + .5) * cell, (y + .5) * cell, cell * (kept ? smallest + (.48 - smallest) * strength : .12), 0, Math.PI * 2)
+    pen.arc((x + .5) * cell, (y + .5) * cell, cell * (kept ? smallest + (.49 - smallest) * strength : .12), 0, Math.PI * 2)
     pen.fill()
   }
 }
