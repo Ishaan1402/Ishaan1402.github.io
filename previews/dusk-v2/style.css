@@ -11,7 +11,6 @@
 @property --ink { syntax: "<color>"; inherits: true; initial-value: #f1f6ff; }
 @property --soft { syntax: "<color>"; inherits: true; initial-value: #c3d1e3; }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #93a6bd; }
-@property --rule { syntax: "<color>"; inherits: true; initial-value: #1d2b3f; }
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #a9d5fb; }
 
 :root {
@@ -20,7 +19,6 @@
   --ink: #f1f6ff;
   --soft: #c3d1e3;
   --muted: #93a6bd;
-  --rule: #1d2b3f;
   --accent: #a9d5fb;
   --glass: rgb(190 215 245 / .1);
   --glass-hover: rgb(190 215 245 / .2);
@@ -40,7 +38,6 @@
   --ink: #0b2038;
   --soft: #28425d;
   --muted: #4c647d;
-  --rule: #c6d6e5;
   --accent: #0f5585;
   --glass: rgb(255 255 255 / .55);
   --glass-hover: rgb(255 255 255 / .9);
@@ -92,7 +89,7 @@ nav { display: flex; gap: 28px; margin-left: -2px; }
 nav a { padding-block: 10px; font-weight: 500; }
 nav a:hover { color: var(--accent); }
 .intro { padding-block: 64px clamp(56px, 9svh, 104px); }
-h1 { font-size: clamp(3.4rem, 9.4vw, 8.5rem); font-weight: 340; letter-spacing: -.05em; line-height: .98; margin-left: -.045em; }
+h1 { font-size: clamp(3.4rem, 7.4vw, 6.75rem); font-weight: 350; letter-spacing: -.05em; line-height: .98; margin-left: -.045em; }
 .intro p { max-width: 33em; margin-top: 24px; font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; }
 .contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .pill {
@@ -116,8 +113,7 @@ main > * + *, #projects { margin-top: clamp(88px, 11vw, 160px); }
 #experience { padding-top: 24px; }
 section > h2 { margin-bottom: clamp(28px, 3vw, 44px); }
 .row { display: grid; grid-template-columns: var(--third); gap: 12px var(--gap); }
-#experience .row { padding-block: 32px; border-top: 1px solid var(--rule); }
-#experience .row:last-child { padding-bottom: 0; }
+#experience .row + .row { margin-top: clamp(40px, 4vw, 56px); }
 .row > div:last-child { max-width: 44rem; }
 .row p + p { margin-top: 12px; }
 .row .meta { margin-top: 8px; }
@@ -127,8 +123,8 @@ section > h2 { margin-bottom: clamp(28px, 3vw, 44px); }
 .background { grid-template-columns: var(--third); }
 .school + .school { margin-top: 28px; }
 .school p { margin-top: 6px; }
-dl > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 24px; padding-block: 15px; border-top: 1px solid var(--rule); }
-dl > div:first-child { border-top: 0; padding-top: 0; }
+dl > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 24px; }
+dl > div + div { margin-top: 18px; }
 dt { color: var(--muted); }
 dd { font-weight: 480; }
 
@@ -176,7 +172,6 @@ figcaption span:last-child { text-align: right; }
 #compression { --track: color-mix(in srgb, var(--soft) 45%, transparent); -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0; background: linear-gradient(var(--track), var(--track)) center / 100% 2px no-repeat; cursor: pointer; }
 #compression::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); }
 #compression::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--accent); }
-.last { padding-top: 36px; border-top: 1px solid var(--rule); }
 
 /* Closing: the same light, on the way out */
 footer { margin-top: clamp(88px, 11vw, 160px); position: relative; isolation: isolate; background: var(--haze) center 45% / cover; }
@@ -215,7 +210,7 @@ footer .links a { color: var(--ink); }
   .row { grid-template-columns: minmax(0, 1fr); }
   #education { grid-template-columns: minmax(0, 1fr); }
   .school + .school { margin-top: 24px; }
-  dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 12px; }
+  dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .stage { aspect-ratio: auto; border-radius: 16px; margin-bottom: 24px; }
   .ridge { padding: 28px 20px; background-position: 64% center; }
   .ridge img { position: relative; inset: auto; translate: none; }
@@ -226,7 +221,7 @@ footer .links a { color: var(--ink); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  :root { transition: --paper .9s, --ink .9s, --soft .9s, --muted .9s, --rule .9s, --accent .9s; }
+  :root { transition: --paper .9s, --ink .9s, --soft .9s, --muted .9s, --accent .9s; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
