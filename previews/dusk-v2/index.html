@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Ishaan Patel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Ishaan Patel is a software engineer at Quazar and a computer science master's student at NC State.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark' } catch {}
+  </script>
+  <script defer src="sky.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="sky" id="top">
+    <div class="art" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="bar">
+        <nav aria-label="Sections">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+        </nav>
+        <button id="theme" class="pill round" type="button" aria-label="Switch to light mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="intro">
+        <h1>Ishaan Patel</h1>
+        <p>I’m a software engineer at Quazar, finishing my master’s in computer science at NC State. I’m looking for backend and applied AI roles starting after May 2027.</p>
+        <div class="contact">
+          <a class="pill solid" href="../../docs/Resume.pdf">Resume</a>
+          <a class="pill" href="mailto:ishbhagat02@gmail.com">Email</a>
+          <a class="pill" href="https://github.com/Ishaan1402">GitHub</a>
+          <a class="pill" href="https://linkedin.com/in/ishaan1402">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="row">
+        <div>
+          <h3><a href="https://quazarllc.com/">Quazar</a></h3>
+          <p class="meta">Software Engineer<br>Oct 2026 to present</p>
+        </div>
+        <div>
+          <p>I built an error monitoring service that runs on a client’s production platform. It groups SQL Server errors into incidents and alerts their engineers in Teams. I tuned it on nearly two years of their error history, and only 4% of incidents page someone right away.</p>
+          <p>I also built an agent that traces urgent incidents into the client’s codebase and opens pull requests with proposed fixes.</p>
+          <p class="tools">Python, SQL Server, LangGraph, Docker, Azure</p>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Prometheus Group</h3>
+          <p class="meta">Software Engineer<br>Aug 2024 to Jun 2025</p>
+        </div>
+        <div>
+          <p>I built full-stack planning modules for an enterprise maintenance platform that connects to SAP and Primavera P6. I also built its API and UI testing framework, which cut regression time by 40% and was picked up by three other teams.</p>
+          <p class="tools">C#, .NET, React, PostgreSQL, GitLab CI/CD</p>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Fidelity Investments</h3>
+          <p class="meta">Software Engineer Intern<br>Summer 2023</p>
+        </div>
+        <div>
+          <p>I built Java Spring Boot services and Azure Service Bus pipelines for processing 401(k) transactions.</p>
+          <p class="tools">Java, Spring Boot, Azure</p>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>UNC Charlotte</h3>
+          <p class="meta">Undergraduate Researcher<br>Jan 2023 to Jan 2024</p>
+        </div>
+        <div>
+          <p>I adapted Microsoft’s ALEX learned index to dynamic graphs in C++, with OpenMP parallelization for up to 20x speedup. I wrote up <a class="link" href="https://github.com/Ishaan1402/ishaan1402.github.io/blob/main/writing/posts/learned-indexes-intro.md">my notes on learned indexes</a> afterwards.</p>
+          <p class="tools">C++, OpenMP</p>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <h3>Fidelity Investments</h3>
+          <p class="meta">Software Engineer Intern<br>Summer 2022</p>
+        </div>
+        <div>
+          <p>I built REST APIs and AWS Lambda functions for Round Up savings in Fidelity Bloom, an investing app for young adults.</p>
+          <p class="tools">Java, AWS</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="pair background">
+      <section id="education">
+        <h2>Education</h2>
+        <div class="school">
+          <h3>NC State University</h3>
+          <p>M.S. in Computer Science<br>ML/AI concentration</p>
+          <p class="meta">Expected May 2027</p>
+        </div>
+        <div class="school">
+          <h3>UNC Charlotte</h3>
+          <p>B.S. in Computer Science<br>Magna Cum Laude</p>
+          <p class="meta">May 2024</p>
+        </div>
+      </section>
+      <section id="stack">
+        <h2>Tech stack</h2>
+        <dl>
+          <div><dt>Languages</dt><dd>Python, C++, Java, C#, JavaScript, TypeScript</dd></div>
+          <div><dt>Frameworks</dt><dd>FastAPI, FastMCP, .NET, React, Spring Boot</dd></div>
+          <div><dt>ML and AI</dt><dd>PyTorch, LangGraph, Pandas, Optuna</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL, SQL Server</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>AWS, Azure, Docker, GitHub Actions, GitLab CI/CD, Linux</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="feature">
+        <a class="stage ridge" href="https://getupwind.me" aria-label="Open Upwind">
+          <img class="why" loading="lazy" width="968" height="1024" src="art/upwind-why.webp" alt="Upwind explaining an AQI of 196 in Anthony, New Mexico: the main pollutant is PM10, and gusts near 36 mph can easily lift dust.">
+          <img class="cause" loading="lazy" width="888" height="292" src="art/upwind-cause.webp" alt="The top cause Upwind found: a windblown dust storm, high confidence.">
+        </a>
+        <div class="row">
+          <div>
+            <h3>Upwind</h3>
+            <p class="links"><a href="https://getupwind.me">Live app</a><a href="https://github.com/Ishaan1402/upwind">GitHub</a></p>
+          </div>
+          <div>
+            <p>I was in DC when smoke from the Canadian wildfires turned the air yellow, and my weather app only told me the AQI was high. So I built an app that tells you the cause in plain English, using EPA, NOAA and NASA data. Rules rank the likely causes, and the LLM only writes the explanation.</p>
+            <p class="tools">Python, FastAPI, React, TypeScript</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <a class="stage door" data-enlarge href="art/eir.webp" aria-label="Enlarge the Eir screenshot">
+          <img class="screen" loading="lazy" width="1920" height="1144" src="art/eir.webp" alt="Eir with the ambulance crew’s view on the left and the doctor’s view on the right, both showing the same patient handoff.">
+        </a>
+        <div class="row">
+          <div>
+            <h3>Eir</h3>
+            <p class="links"><a href="https://communities.sas.com/t5/SAS-Hacker-s-Hub/InTheBud-Knowing-who-is-on-the-way-before-they-arrive/ta-p/994006">Demo video</a><a href="https://github.com/Ishaan1402/Eir">GitHub</a></p>
+          </div>
+          <div>
+            <p>An ambulance crew talks the way they already do, and the hospital sees the patient’s vitals, a summary and a suggested triage level before they arrive. Clinicians can check every value against the transcript.</p>
+            <p>I led a five-person team on it for the SAS Hackathon 2026, where it took 3rd place in both the Health Care and Agentic AI tracks.</p>
+            <p class="tools">Python, FastAPI, React, SAS Viya</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="pair even">
+        <article>
+          <div class="compare" style="--cut:50%">
+            <img loading="lazy" width="612" height="408" src="art/crack_input.webp" alt="Drone photo of cracked bridge concrete">
+            <img class="after" loading="lazy" width="612" height="408" src="art/crack_mask.webp" alt="The same photo with the cracks the model found marked in green">
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" id="crack" min="0" max="100" value="50" aria-label="Compare the photo with the cracks the model found">
+          </div>
+          <h3>crack-seg</h3>
+          <p class="links"><a href="https://huggingface.co/spaces/ishaan1402/crack-seg-demo">Live demo</a><a href="../../writing/artifacts/bridge_crack_detection_poster_final.pdf">Poster</a><a href="https://github.com/Ishaan1402/crack-seg">GitHub</a></p>
+          <p>A U-Net I trained to find cracks in drone photos of bridges. It works through big photos in overlapping tiles so thin cracks stay visible, and it reaches 0.730 Dice on held-out images.</p>
+          <p class="tools">Python, PyTorch, FastAPI, Docker</p>
+        </article>
+        <article>
+          <figure class="study">
+            <figcaption>
+              <span><b id="size">5.98 MB</b>Compressed size</span>
+              <span><b id="accuracy">98.91%</b>Accuracy</span>
+            </figcaption>
+            <div class="visuals">
+              <div class="weights" aria-hidden="true"></div>
+              <svg viewBox="0 0 280 150" role="img" aria-label="BuoyNet accuracy rises from 91.60% at 1.52 MB to 98.91% at 5.98 MB.">
+                <path class="guides" d="M40 12H272M40 70H272M40 128H272"/>
+                <g text-anchor="end"><text x="32" y="16">100%</text><text x="32" y="74">95%</text><text x="32" y="132">90%</text></g>
+                <text x="40" y="146">0</text><text x="272" y="146" text-anchor="end">6 MB</text>
+                <polyline class="trend"/><g class="dots"></g>
+              </svg>
+            </div>
+            <label for="compression"><span id="variant">FP32 baseline</span><span id="step">1 / 5</span></label>
+            <input type="range" id="compression" min="0" max="4" value="0">
+          </figure>
+          <h3>BuoyNet</h3>
+          <p class="links"><a href="https://github.com/Ishaan1402/BuoyNet/blob/main/reference/BuoyNet.pdf">Paper</a><a href="https://github.com/Ishaan1402/BuoyNet">GitHub</a></p>
+          <p>A model that classifies microplastics from a solar-powered buoy’s camera. I&nbsp;quantized and pruned it to see how much accuracy each megabyte costs.</p>
+          <p class="tools">Python, PyTorch</p>
+        </article>
+      </div>
+
+      <article class="row last">
+        <div>
+          <h3>Pathfinder</h3>
+          <p class="links"><a href="https://github.com/Ishaan1402/pathfinder">GitHub</a></p>
+        </div>
+        <div>
+          <p>Optuna picks the model’s parameters and drops weak trials, and your IDE agent gets the results and failure history. You can ask it to compare runs or look into a failure while training continues.</p>
+          <p class="tools">Python, Optuna, FastMCP</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="mail" href="mailto:ishbhagat02@gmail.com">ishbhagat02@gmail.com</a>
+      <div class="links">
+        <a href="../../docs/Resume.pdf">Resume</a>
+        <a href="https://github.com/Ishaan1402">GitHub</a>
+        <a href="https://linkedin.com/in/ishaan1402">LinkedIn</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-label="Enlarged screenshot">
+    <img alt="">
+    <button class="pill" type="button">Close</button>
+  </dialog>
+</body>
+</html>
