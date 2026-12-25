@@ -18,29 +18,65 @@ const crack = $('crack')
 crack.addEventListener('input', () => crack.parentElement.style.setProperty('--cut', crack.value + '%'))
 
 // BuoyNet: measured variants from the repository's results table.
-// The grid illustrates precision and pruning, not real weights.
 const variants = [
   { name: 'FP32 baseline', size: 5.98, accuracy: 98.91, bits: 32, pruned: 0 },
   { name: 'QAT INT8', size: 4.24, accuracy: 96.10, bits: 8, pruned: 0 },
-  { name: 'INT8 + 30% pruning', size: 3.04, accuracy: 95.10, bits: 8, pruned: 30 },
-  { name: 'INT8 + 50% pruning', size: 2.28, accuracy: 93.60, bits: 8, pruned: 50 },
-  { name: 'INT8 + 70% pruning', size: 1.52, accuracy: 91.60, bits: 8, pruned: 70 },
+  { name: 'INT8 + 30% pruning', size: 3.04, accuracy: 95.10, bits: 8, pruned: .3 },
+  { name: 'INT8 + 50% pruning', size: 2.28, accuracy: 93.60, bits: 8, pruned: .5 },
+  { name: 'INT8 + 70% pruning', size: 1.52, accuracy: 91.60, bits: 8, pruned: .7 },
 ]
 const compression = $('compression')
-const grid = document.querySelector('.weights')
-const weights = Array.from({ length: 100 }, (_, i) => {
-  const cell = document.createElement('span')
-  const rank = (i * 37 + 13) % 100
-  cell.style.setProperty('--delay', -(i % 10 * .17 + Math.floor(i / 10) * .11 + rank * .006) + 's')
-  grid.append(cell)
-  return { cell, rank }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// A field of made-up weights with a slow wave passing through it. At 32 bits
+// each dot swells and fades smoothly; at 8 bits it snaps between a few sizes;
+// pruned weights shrink to specks.
+const field = $('weights')
+const pen = field.getContext('2d')
+const across = 32
+const down = 24
+const hash = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v) }
+const weights = Array.from({ length: across * down }, (_, i) => {
+  const x = i % across
+  const y = Math.floor(i / across)
+  const value = Math.sin(x * .25) * Math.cos(y * .35) * .6 + Math.sin(x * .1 + y * .15) * .3 + (hash(y, x) - .5) * .2
+  return { x, y, value, order: hash(x, y) }
 })
-function shade(weight, coarse) {
-  const round = v => coarse ? Math.round(v * 3) / 3 : v
-  const size = weight.rank / 99
-  const steps = { rest: .22 + round(size) * .7, low: .12 + round(size) * .4, high: .5 + round(size) * .5 }
-  for (const [name, value] of Object.entries(steps)) weight.cell.style.setProperty('--' + name, value.toFixed(3))
+function drawWeights(time) {
+  const { bits, pruned } = variants[compression.valueAsNumber]
+  const theme = getComputedStyle(field)
+  const [speck, plus, minus] = ['--soft', '--accent', '--sea'].map(name => theme.getPropertyValue(name))
+  const cell = field.width / across
+  pen.clearRect(0, 0, field.width, field.height)
+  for (const { x, y, value, order } of weights) {
+    let now = Math.max(-1, Math.min(1, value + Math.sin(time * .0015 + x * .4 + y * .2) * .08))
+    if (bits === 8) now = Math.round(now * 4) / 4
+    const strength = Math.abs(now)
+    const kept = order >= pruned
+    pen.fillStyle = !kept ? speck : now < 0 ? minus : plus
+    pen.globalAlpha = kept ? (bits === 8 ? .25 : .15) + strength * (bits === 8 ? .75 : .85) : .12
+    pen.beginPath()
+    pen.arc((x + .5) * cell, (y + .5) * cell, cell * (kept ? .15 + .3 * strength : .12), 0, Math.PI * 2)
+    pen.fill()
+  }
 }
+let fieldFrame = 0
+function animateWeights(time) {
+  fieldFrame = requestAnimationFrame(animateWeights)
+  drawWeights(time)
+}
+new ResizeObserver(() => {
+  field.width = Math.round(field.clientWidth * devicePixelRatio)
+  field.height = Math.round(field.width * down / across)
+  drawWeights(performance.now())
+}).observe(field)
+if (!still) {
+  new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(fieldFrame)
+    if (entry.isIntersecting) fieldFrame = requestAnimationFrame(animateWeights)
+  }).observe(field)
+}
+
 const dots = variants.map(v => {
   const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
   dot.setAttribute('cx', 40 + v.size * 232 / 6)
@@ -58,11 +94,7 @@ function showVariant() {
   $('variant').textContent = v.name
   $('step').textContent = `${index + 1} / ${variants.length}`
   compression.setAttribute('aria-valuetext', `${v.name}, ${v.size.toFixed(2)} MB, ${v.bits}-bit, ${v.accuracy.toFixed(2)}% accuracy`)
-  grid.classList.toggle('coarse', v.bits === 8)
-  weights.forEach(weight => {
-    shade(weight, v.bits === 8)
-    weight.cell.classList.toggle('pruned', weight.rank < v.pruned)
-  })
+  drawWeights(performance.now())
   dots.forEach((dot, i) => {
     dot.setAttribute('r', i === index ? 6 : 3.5)
     dot.classList.toggle('now', i === index)
@@ -70,9 +102,6 @@ function showVariant() {
 }
 compression.addEventListener('input', showVariant)
 showVariant()
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  new IntersectionObserver(([entry]) => grid.classList.toggle('moving', entry.isIntersecting)).observe(grid)
-}
 
 // Enlarge a screenshot
 const viewer = $('viewer')

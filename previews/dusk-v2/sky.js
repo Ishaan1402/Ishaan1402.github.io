@@ -1,5 +1,5 @@
-// Moves the opening picture: the leaves sway, the cursor stirs them, and
-// switching theme spreads daylight out from the sun. If anything here fails,
+// Moves the opening picture: the leaves sway, and switching theme
+// spreads daylight out from the sun. If anything here fails,
 // or the visitor prefers less motion, the still picture in style.css shows.
 const textures = ['art/leaves-night.webp', 'art/leaves-day.webp']
 
@@ -10,7 +10,7 @@ void main() { gl_Position = vec4(p, 0., 1.); }`
 const fragment = `
 precision highp float;
 uniform sampler2D night, day;
-uniform vec2 size, wind;
+uniform vec2 size;
 uniform float time, light, focus;
 const float shape = 16. / 9.;
 
@@ -31,7 +31,7 @@ void main() {
     sin(time * .8 + at.y * 5.) + .45 * sin(time * 1.9 + at.y * 17. + at.x * 9.),
     .7 * sin(time * .67 + at.x * 7. + 1.) + .4 * sin(time * 2.3 + at.x * 21.)
   ) * .0055 * gust;
-  at += (sway + wind * (.6 + .4 * sin(at.y * 11. + time * 2.))) * leaf;
+  at += sway * leaf;
 
   // Daylight starts at the sun and spreads.
   float reach = distance((at - vec2(.65, .52)) * vec2(shape, 1.), vec2(0.));
@@ -86,10 +86,9 @@ async function start(art) {
     gl.uniform1i(uniform(i ? 'day' : 'night'), i)
   })
 
-  const at = { size: uniform('size'), wind: uniform('wind'), time: uniform('time'), light: uniform('light'), focus: uniform('focus') }
+  const at = { size: uniform('size'), time: uniform('time'), light: uniform('light'), focus: uniform('focus') }
   const isDay = () => document.documentElement.dataset.theme === 'light' ? 1 : 0
   let light = isDay()
-  let wind = [0, 0]
   let last = 0
   let frame = 0
   let visible = true
@@ -106,7 +105,6 @@ async function start(art) {
   function paint() {
     gl.uniform1f(at.time, last / 1000)
     gl.uniform1f(at.light, light)
-    gl.uniform2f(at.wind, ...wind)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
   function draw(now) {
@@ -116,7 +114,6 @@ async function start(art) {
     last = now
     const move = Math.min(step, 60) / 1100
     light += Math.max(-move, Math.min(move, isDay() - light))
-    wind = wind.map(w => w * .94)
     paint()
     canvas.classList.add('on')
   }
@@ -128,11 +125,6 @@ async function start(art) {
   document.addEventListener('visibilitychange', sync)
   canvas.addEventListener('webglcontextlost', () => canvas.remove())
 
-  const limit = v => Math.max(-.02, Math.min(.02, v))
-  art.parentElement.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return
-    wind = [limit(wind[0] - event.movementX * .00012), limit(wind[1] - event.movementY * .00012)]
-  })
   art.append(canvas)
 }
 

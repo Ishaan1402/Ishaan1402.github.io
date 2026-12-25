@@ -138,8 +138,8 @@
           <p>I was in DC when smoke from the Canadian wildfires turned the air yellow, and my weather app only told me the AQI was high. So I built an app that tells you the cause in plain English, using EPA, NOAA and NASA data. Rules rank the likely causes, and the LLM only writes the explanation.</p>
           <p class="tools">Python, FastAPI, React, TypeScript</p>
         </div>
-        <a class="shot upwind" href="https://getupwind.me" aria-label="Open Upwind">
-          <img loading="lazy" width="1678" height="1000" src="art/upwind.webp" alt="Upwind explaining an AQI of 196 in Anthony, New Mexico: the main pollutant is PM10, and gusts near 36 mph can easily lift dust.">
+        <a class="shot upwind" data-enlarge href="art/upwind.webp" aria-label="Enlarge the Upwind screenshot">
+          <img loading="lazy" width="2320" height="1632" src="art/upwind.webp" alt="Upwind explaining an AQI of 192 in Baker City, Oregon, on July 28, 2026. Wildfire smoke is ranked first, with high confidence.">
         </a>
       </article>
 
@@ -159,8 +159,8 @@
       <div class="pair even">
         <article>
           <div class="compare" style="--cut:50%">
-            <img loading="lazy" width="1836" height="1224" src="art/crack-photo.webp" alt="Drone photo of cracked bridge concrete">
-            <img class="after" loading="lazy" width="1836" height="1224" src="art/crack-found.webp" alt="The cracks the model found, marked in green">
+            <img loading="lazy" width="1400" height="933" src="art/crack-photo.webp" alt="Drone photo of two cracks crossing on a bridge’s concrete">
+            <img class="after" loading="lazy" width="1400" height="933" src="art/crack-found.webp" alt="The cracks the model found, marked in green">
             <span class="handle" aria-hidden="true"></span>
             <input type="range" id="crack" min="0" max="100" value="50" aria-label="Compare the photo with the cracks the model found">
           </div>
@@ -177,7 +177,7 @@
               <span><b id="accuracy">98.91%</b>Accuracy</span>
             </figcaption>
             <div class="visuals">
-              <div class="weights" aria-hidden="true"></div>
+              <canvas id="weights" aria-hidden="true"></canvas>
               <svg viewBox="0 0 280 150" role="img" aria-label="BuoyNet accuracy rises from 91.60% at 1.52 MB to 98.91% at 5.98 MB.">
                 <path class="guides" d="M40 12H272M40 70H272M40 128H272"/>
                 <g text-anchor="end"><text x="32" y="16">100%</text><text x="32" y="74">95%</text><text x="32" y="132">90%</text></g>

@@ -20,6 +20,7 @@
   --soft: #c3d1e3;
   --muted: #93a6bd;
   --accent: #a9d5fb;
+  --sea: #54c2ad;
   --glass: rgb(190 215 245 / .1);
   --glass-hover: rgb(190 215 245 / .2);
   --rim: rgb(217 238 255 / .16);
@@ -37,6 +38,7 @@
   --soft: #28425d;
   --muted: #4c647d;
   --accent: #0f5585;
+  --sea: #1d8a78;
   --glass: rgb(255 255 255 / .55);
   --glass-hover: rgb(255 255 255 / .9);
   --rim: rgb(255 255 255 / .85);
@@ -153,18 +155,8 @@ figcaption, .study label { display: flex; justify-content: space-between; color:
 figcaption span:nth-child(2) { text-align: center; }
 figcaption span:last-child { text-align: right; }
 .study b { display: block; font-variant-numeric: tabular-nums; color: var(--ink); font-size: clamp(1.5rem, 2.5vw, 2.25rem); font-weight: 420; letter-spacing: -.035em; line-height: 1.15; }
-.visuals { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 24px; align-items: center; }
-.weights { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
-/* Each cell is a weight. At 32 bits it drifts through every shade; at 8 bits
-   it can only snap between a few, and pruned weights go dark. */
-.weights span { aspect-ratio: 1; border-radius: 15%; background: var(--accent); opacity: var(--rest); }
-.weights.moving span { animation: shimmer 3.2s ease-in-out var(--delay) infinite; }
-.weights.coarse span { animation-timing-function: steps(3, jump-none); }
-.weights .pruned { opacity: .07; animation: none !important; }
-@keyframes shimmer {
-  0%, 100% { opacity: var(--low); }
-  50% { opacity: var(--high); }
-}
+.visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); align-items: center; }
+#weights { display: block; width: 100%; aspect-ratio: 4 / 3; }
 .visuals svg { width: 100%; overflow: visible; fill: var(--soft); font-size: 11.5px; }
 .guides { fill: none; stroke: color-mix(in srgb, var(--soft) 28%, transparent); stroke-dasharray: 3 3; }
 .trend { fill: none; stroke: var(--accent); stroke-width: 1.5; }
@@ -185,7 +177,7 @@ footer .links a { color: var(--ink); }
 
 #viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: color-mix(in srgb, var(--paper) 98%, transparent); overflow: auto; }
 #viewer[open] { display: grid; place-items: center; }
-#viewer img { width: min(1920px, 100%); border-radius: 10px; }
+#viewer img { max-width: 100%; max-height: calc(100dvh - 48px); border-radius: 10px; }
 #viewer button { position: fixed; right: 24px; top: 24px; background: var(--ink); color: var(--paper); }
 
 @media (max-width: 60rem) {
@@ -211,9 +203,13 @@ footer .links a { color: var(--ink); }
   .school + .school { margin-top: 24px; }
   dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .shot { border-radius: 12px; }
-  .upwind img { aspect-ratio: 484 / 500; object-fit: cover; object-position: right; }
+  .upwind img { aspect-ratio: 500 / 816; object-fit: cover; object-position: right; }
   .eir { height: 400px; }
   .eir img { width: auto; max-width: none; height: 560px; }
+  #viewer[open] { place-items: center start; }
+  #viewer img { max-width: none; height: 80dvh; }
+  .study figcaption { gap: 10px; font-size: clamp(.8rem, 4vw, .95rem); }
+  .study b { font-size: clamp(1.2rem, 6.2vw, 1.5rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
