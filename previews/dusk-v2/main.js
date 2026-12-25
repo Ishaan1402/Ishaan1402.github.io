@@ -113,6 +113,8 @@ for (const link of document.querySelectorAll('[data-enlarge]')) {
     image.src = link.href
     image.alt = link.querySelector('img').alt
     viewer.showModal()
+    // On a phone, start at the side of the picture that matters
+    image.decode().then(() => { viewer.scrollLeft = link.dataset.enlarge === 'end' ? viewer.scrollWidth : 0 }, () => {})
   })
 }
 viewer.addEventListener('click', () => viewer.close())

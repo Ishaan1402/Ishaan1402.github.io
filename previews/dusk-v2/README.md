@@ -9,7 +9,7 @@ Claude's copy of `../dusk.html`, built on Astra's design. Open `index.html`. The
 
 Where the project images come from:
 
-- `upwind.webp`: Upwind's own interface replaying a real case from its benchmark, Baker City, Oregon, July 28, 2026 (`20260728-410010004` in `backend/bench/data/confirmation-2`). The reading, evidence, ranking and explanation are the recorded ones. For the picture only, the dimming behind the open panel is switched off and the map credit is moved out from under it.
+- `upwind.webp`: Upwind's own interface replaying a real case from its benchmark, Baker City, Oregon, July 28, 2026 (`20260728-410010004` in `backend/bench/data/confirmation-2`). The reading, evidence, ranking and explanation are the recorded ones. The 192 is AirNow's NowCast, which matches the monitor's own hourly readings. Map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap.
 - `crack-photo.webp`: a 3473 by 2315 piece of a 20-megapixel drone photo of the Great Belt Bridge anchorage in Denmark, `DJI_20210824103025_0108_SUPR.JPG`, from IBM's [CiF dataset](https://huggingface.co/datasets/ibm-research/cif-dataset), under [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/). Scaled down, not retouched.
 - `crack-found.webp`: what `unet_v3.pth` marked in that photo at its default 0.5 threshold, run on the whole photo at 1836 pixels wide. Not edited.
 
