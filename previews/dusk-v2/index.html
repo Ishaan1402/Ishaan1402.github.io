@@ -132,44 +132,35 @@
       <h2>Projects</h2>
 
       <article class="feature">
-        <a class="stage ridge" href="https://getupwind.me" aria-label="Open Upwind">
-          <img class="why" loading="lazy" width="968" height="1024" src="art/upwind-why.webp" alt="Upwind explaining an AQI of 196 in Anthony, New Mexico: the main pollutant is PM10, and gusts near 36 mph can easily lift dust.">
-          <img class="cause" loading="lazy" width="888" height="292" src="art/upwind-cause.webp" alt="The top cause Upwind found: a windblown dust storm, high confidence.">
-        </a>
-        <div class="row">
-          <div>
-            <h3>Upwind</h3>
-            <p class="links"><a href="https://getupwind.me">Live app</a><a href="https://github.com/Ishaan1402/upwind">GitHub</a></p>
-          </div>
-          <div>
-            <p>I was in DC when smoke from the Canadian wildfires turned the air yellow, and my weather app only told me the AQI was high. So I built an app that tells you the cause in plain English, using EPA, NOAA and NASA data. Rules rank the likely causes, and the LLM only writes the explanation.</p>
-            <p class="tools">Python, FastAPI, React, TypeScript</p>
-          </div>
+        <div>
+          <h3>Upwind</h3>
+          <p class="links"><a href="https://getupwind.me">Live app</a><a href="https://github.com/Ishaan1402/upwind">GitHub</a></p>
+          <p>I was in DC when smoke from the Canadian wildfires turned the air yellow, and my weather app only told me the AQI was high. So I built an app that tells you the cause in plain English, using EPA, NOAA and NASA data. Rules rank the likely causes, and the LLM only writes the explanation.</p>
+          <p class="tools">Python, FastAPI, React, TypeScript</p>
         </div>
+        <a class="shot upwind" href="https://getupwind.me" aria-label="Open Upwind">
+          <img loading="lazy" width="1678" height="1000" src="art/upwind.webp" alt="Upwind explaining an AQI of 196 in Anthony, New Mexico: the main pollutant is PM10, and gusts near 36 mph can easily lift dust.">
+        </a>
       </article>
 
       <article class="feature">
-        <a class="stage door" data-enlarge href="art/eir.webp" aria-label="Enlarge the Eir screenshot">
-          <img class="screen" loading="lazy" width="1920" height="1144" src="art/eir.webp" alt="Eir with the ambulance crew’s view on the left and the doctor’s view on the right, both showing the same patient handoff.">
-        </a>
-        <div class="row">
-          <div>
-            <h3>Eir</h3>
-            <p class="links"><a href="https://communities.sas.com/t5/SAS-Hacker-s-Hub/InTheBud-Knowing-who-is-on-the-way-before-they-arrive/ta-p/994006">Demo video</a><a href="https://github.com/Ishaan1402/Eir">GitHub</a></p>
-          </div>
-          <div>
-            <p>An ambulance crew talks the way they already do, and the hospital sees the patient’s vitals, a summary and a suggested triage level before they arrive. Clinicians can check every value against the transcript.</p>
-            <p>I led a five-person team on it for the SAS Hackathon 2026, where it took 3rd place in both the Health Care and Agentic AI tracks.</p>
-            <p class="tools">Python, FastAPI, React, SAS Viya</p>
-          </div>
+        <div>
+          <h3>Eir</h3>
+          <p class="links"><a href="https://communities.sas.com/t5/SAS-Hacker-s-Hub/InTheBud-Knowing-who-is-on-the-way-before-they-arrive/ta-p/994006">Demo video</a><a href="https://github.com/Ishaan1402/Eir">GitHub</a></p>
+          <p>An ambulance crew talks the way they already do, and the hospital sees the patient’s vitals, a summary and a suggested triage level before they arrive. Clinicians can check every value against the transcript.</p>
+          <p>I led a five-person team on it for the SAS Hackathon 2026, where it took 3rd place in both the Health Care and Agentic AI tracks.</p>
+          <p class="tools">Python, FastAPI, React, SAS Viya</p>
         </div>
+        <a class="shot eir" data-enlarge href="art/eir.webp" aria-label="Enlarge the Eir screenshot">
+          <img loading="lazy" width="1920" height="1144" src="art/eir.webp" alt="Eir with the ambulance crew’s view on the left and the doctor’s view on the right, both showing the same patient handoff.">
+        </a>
       </article>
 
       <div class="pair even">
         <article>
           <div class="compare" style="--cut:50%">
-            <img loading="lazy" width="612" height="408" src="art/crack_input.webp" alt="Drone photo of cracked bridge concrete">
-            <img class="after" loading="lazy" width="612" height="408" src="art/crack_mask.webp" alt="The same photo with the cracks the model found marked in green">
+            <img loading="lazy" width="1836" height="1224" src="art/crack-photo.webp" alt="Drone photo of cracked bridge concrete">
+            <img class="after" loading="lazy" width="1836" height="1224" src="art/crack-found.webp" alt="The cracks the model found, marked in green">
             <span class="handle" aria-hidden="true"></span>
             <input type="range" id="crack" min="0" max="100" value="50" aria-label="Compare the photo with the cracks the model found">
           </div>
@@ -182,6 +173,7 @@
           <figure class="study">
             <figcaption>
               <span><b id="size">5.98 MB</b>Compressed size</span>
+              <span><b id="bits">32-bit</b>Precision</span>
               <span><b id="accuracy">98.91%</b>Accuracy</span>
             </figcaption>
             <div class="visuals">
